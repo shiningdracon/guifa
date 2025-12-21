@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>诡法棋谱</title>
+    <link rel="stylesheet" type="text/css" href="style/Guifa.css" />
+    <script type="text/javascript" src="javascript/game_history.js"></script>
+</head>
+<body>
+    <div id="punindex" class="pun">
+        <div class="top-box"></div>
+        <div class="punwrap">
+            <div id="brdheader" class="block">
+                <div class="box">
+                    <div id="brdtitle" class="inbox">
+                        <h1><a class="convert" href="index.html">诡法棋谱</a></h1>
+                        <div id="brddesc"><div class="convert">它曾是诸界法师汇聚的战场。在原符交织的时代，无数对决在此点燃——魔法、谋略与荣耀轮番上演。如今，魔法的光芒早已沉寂，传送门缓缓关闭，只剩下镌刻在时光卷轴上的古老战局记录，在黑暗的档案殿中低声诉说往昔的辉煌。</div></div>
+                    </div>
+                    <div id="brdmenu" class="inbox">
+                        <ul>
+                            <li id="tarsylia"><a target="_blank" href="https://tarsylia.huijiwiki.com/wiki/%E5%A1%94%E5%B8%8C%E9%87%8C%E4%BA%9A%E6%95%85%E4%BA%8B%E9%9B%86">关于塔希里亚故事集</a></li>
+                            <li id="guifa"><a target="_blank" href="https://tarsylia.huijiwiki.com/wiki/%E8%AF%A1%E6%B3%95%E6%A3%8B">关于诡法棋</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div id="brdmain">
+                <div id="vf" class="blocktable">
+                    <div class="box">
+                        <div class="inbox">
+                            <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">对局日期</th>
+                                    <th scope="col">法师一</th>
+                                    <th scope="col">法师二</th>
+                                    <th scope="col">法师三</th>
+                                    <th scope="col">法师四</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table_body">
+                            </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="end-box"></div>
+    </div>
+    <script>
+        window.addEventListener("load", (event) => {
+            const formatter = new Intl.DateTimeFormat(undefined, {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false,
+                });
+            const playerColorToColorCode = (playerColor) => {
+                switch (playerColor) {
+                    case 0:
+                        return "#8CDCB4";
+                    case 1:
+                        return "#FF783C";
+                    case 2:
+                        return "#5096FF";
+                    case 3:
+                        return "#B4965A";
+                }
+            }
+
+            var tbodyRef = document.getElementById("table_body");
+            var isOdd = true;
+            game_history.forEach(game => {
+                var newRow = tbodyRef.insertRow();
+                newRow.className = isOdd ? "rowodd clickable" : "roweven clickable";
+                newRow.addEventListener('click', function () {
+                    window.location.href = "game.html?id=" + game.guid;
+                });
+
+                var newCell = newRow.insertCell();
+                var date = new Date(game.created * 1000);
+                newCell.textContent = formatter.format(date);
+
+                var newCell = newRow.insertCell();
+                newCell.style.color = playerColorToColorCode(game.player1_color);
+                newCell.textContent = game.player1_name;
+
+                var newCell = newRow.insertCell();
+                newCell.style.color = playerColorToColorCode(game.player2_color);
+                newCell.textContent = game.player2_name;
+
+                var newCell = newRow.insertCell();
+                newCell.style.color = playerColorToColorCode(game.player3_color);
+                newCell.textContent = game.player3_name;
+
+                var newCell = newRow.insertCell();
+                newCell.style.color = playerColorToColorCode(game.player4_color);
+                newCell.textContent = game.player4_name;
+
+                isOdd = !isOdd;
+            });
+        });
+    </script>
+</body>
+</html>

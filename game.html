@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>诡法棋谱</title>
+    <link rel="stylesheet" type="text/css" href="style/Guifa.css" />
+    <script type="text/javascript" src="javascript/game_history.js"></script>
+</head>
+<body>
+    <div id="punindex" class="pun">
+        <div class="top-box"></div>
+        <div class="punwrap">
+            <div id="brdheader" class="block">
+                <div class="box">
+                    <div id="brdtitle" class="inbox">
+                        <h1><a class="convert" href="index.html">诡法棋谱</a></h1>
+                        <div id="brddesc"><div class="convert">它曾是诸界法师汇聚的战场。在原符交织的时代，无数对决在此点燃——魔法、谋略与荣耀轮番上演。如今，魔法的光芒早已沉寂，传送门缓缓关闭，只剩下镌刻在时光卷轴上的古老战局记录，在黑暗的档案殿中低声诉说往昔的辉煌。</div></div>
+                    </div>
+                    <div id="brdmenu" class="inbox">
+                        <ul>
+                            <li id="tarsylia"><a target="_blank" href="https://tarsylia.huijiwiki.com/wiki/%E5%A1%94%E5%B8%8C%E9%87%8C%E4%BA%9A%E6%95%85%E4%BA%8B%E9%9B%86">关于塔希里亚故事集</a></li>
+                            <li id="guifa"><a target="_blank" href="https://tarsylia.huijiwiki.com/wiki/%E8%AF%A1%E6%B3%95%E6%A3%8B">关于诡法棋</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div id="brdmain">
+
+                <div class="title">接收数据中……（如果30秒还没响应，请刷新重试）</div>
+                <img class="busy" src="/images/spin32.gif"/>
+                <div class="waitingForOpponent" style="display:none">
+                        等待其他棋手:<span id="otherPlayer">&nbsp;</span>
+                </div>
+                <div class="yourTurn" style="display:none">
+                    轮到你走
+                    &nbsp;<a class="btn" id="resignGame">认输</a>
+                </div>
+                <div class="gameOver" style="display:none">
+                    &nbsp;
+                </div>
+                <div>
+                    &nbsp;
+                </div>
+                <div class="statusTop" style="display:none">
+                    <table>
+                        <tr>
+                            <td id="Player1" style="color:#8CDCB4">&nbsp;</td>
+                            <td id="Player2" style="color:#FF783C">&nbsp;</td>
+                            <td id="Player3" style="color:#5096FF">&nbsp;</td>
+                            <td id="Player4" style="color:#B4965A">&nbsp;</td>
+                            <td>第一队总耗时</td>
+                            <td>第二队总耗时</td>
+                        </tr>
+                        <tr>
+                            <td id="Player1_time">&nbsp;</td>
+                            <td id="Player2_time">&nbsp;</td>
+                            <td id="Player3_time">&nbsp;</td>
+                            <td id="Player4_time">&nbsp;</td>
+                            <td id="Team1_time">&nbsp;</td>
+                            <td id="Team2_time">&nbsp;</td>
+                        </tr>
+                    </table>
+                </div>
+                <script type="text/javascript" src="javascript/jquery-1.2.3.js"></script>
+                <script type="text/javascript" src="javascript/game.js"></script>
+                <script type="text/javascript" src="ruffle/ruffle.js"></script>
+                
+                <div id="container"></div>
+                
+                <script language="javascript">AC_FL_RunContent = 0;</script>
+                <script type="text/javascript" src="swf/AC_RunActiveContent.js"></script>
+                <script language="JavaScript">
+                    window.RufflePlayer = window.RufflePlayer || {};
+                    window.addEventListener("load", (event) => {
+                        const ruffle = window.RufflePlayer.newest();
+                        const player = ruffle.createPlayer();
+                        player.style.width = "800px";
+                        player.style.height = "600px";
+                        const container = document.getElementById("container");
+                        container.appendChild(player);
+                        player.ruffle().load({
+                            url: "swf/game.swf",
+                            allowScriptAccess: true,
+                            allowFullScreen: false,
+                            autoplay: "on",
+                        });
+                        theGame = player;
+                    });
+
+                    const params = new URLSearchParams(window.location.search);
+                    const guid = params.get("id"); 
+                    game.guid = guid;
+                    var jsReady = false;
+                    var theGame = null;
+                    var checkFlashTimer = null;
+                    function isReady() {
+                        return jsReady;
+                    }
+                    function setInteract(value) {
+                        document.forms["frmConsole"].interact.value = value;
+                    }
+                    function getInteract() {
+                        return document.forms["frmConsole"].interact.value
+                    }
+                    function initPage() {
+                        if (!jsReady) {
+                            jsReady = true;
+                        }
+                    }
+                    function clientMove(index, move) {
+                        theGame.performStepString(index, move);
+                    }
+                    function setControllable(s1, s2, s3, s4) {
+                        theGame.canMove(s1, s2, s3, s4);
+                    }
+                    function setStartFrom(start) {
+                        theGame.startFrom(start);
+                    }
+                    function setAllowBrowseHistory(allow) {
+                        theGame.setAllowBrowseHistory(allow);
+                    }
+                </script>
+                <script type="text/javascript">
+                    function checkFlashReady() {
+                        if (theGame && theGame.performStepString) {
+                            window.clearTimeout(checkFlashTimer);
+                            launchGame();
+                        } else {
+                            checkFlashTimer = window.setTimeout(checkFlashReady, 1000);
+                        }
+                    }
+                    function startCheckFlash() {
+                        initPage();
+                        checkFlashTimer = window.setTimeout(checkFlashReady, 1000);
+                    }
+                    //window.onload=startCheckFlash();
+                </script>
+                
+            </div>
+        </div>
+        <div class="end-box"></div>
+    </div>
+</body>
+</html>
